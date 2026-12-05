@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Filipe Fuso — ID. Um arquivo de identidade, memória e transformação. Álbum a 7 de dezembro de 2026.">
+  <title>FILIPE FUSO — ID</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=UnifrakturCook:wght@700&family=Permanent+Marker&family=Rubik+Wet+Paint&display=swap');
+    :root{--red:#f21d26;--white:#f4f2ee;--black:#080808;--mx:50vw;--my:50vh}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;cursor:none}
+    body{margin:0;background:var(--black);color:var(--white);font-family:'DM Mono',monospace;overflow-x:hidden}
+    a,button{cursor:none}
+    .cursor{position:fixed;left:var(--mx);top:var(--my);width:13px;height:13px;border:1px solid var(--red);border-radius:50%;pointer-events:none;z-index:1000;transform:translate(-50%,-50%);box-shadow:0 0 15px #f21d2670;transition:width .18s,height .18s,background .18s}
+    .cursor:after{content:"";position:absolute;inset:4px;background:var(--red);border-radius:50%}
+    body:has(a:hover) .cursor{width:28px;height:28px;background:#f21d2620}
+    .boot{position:fixed;inset:0;background:#050505;z-index:999;display:grid;place-items:center;transition:opacity .7s ease,visibility .7s ease}
+    .boot.done{opacity:0;visibility:hidden}
+    .boot-inner{width:min(360px,78vw);font-size:10px;letter-spacing:.16em;color:#aaa}
+    .boot-title{width:110px;margin-bottom:20px;line-height:0}.boot-title img{display:block;width:100%;height:auto}
+    
+    .boot-line{height:2px;background:#292929;margin-top:12px;overflow:hidden}
+    .boot-line i{display:block;width:0;height:100%;background:var(--red);animation:load 1.4s ease forwards}
+    @keyframes load{to{width:100%}}
+    .hero{min-height:100svh;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(22px,4vw,54px);overflow:hidden}
+    .hero:before{content:"";position:absolute;inset:0;z-index:-3;background:url('assets/id-cover.png') center 53%/cover no-repeat;transform:scale(1.035);animation:slowzoom 18s ease-in-out infinite alternate}
+    .hero:after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(0,0,0,.68),rgba(0,0,0,.08) 36%,rgba(0,0,0,.2) 58%,rgba(0,0,0,.9)),linear-gradient(90deg,rgba(0,0,0,.38),transparent 75%)}
+
+    .hero .signal-fragments{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+    .signal-fragments:before,.signal-fragments:after{content:"";position:absolute;inset:-2%;background-image:url('assets/id-cover.png');background-size:cover;background-position:center 53%;mix-blend-mode:screen;opacity:.34}
+    .signal-fragments:before{filter:grayscale(1) contrast(1.7);clip-path:polygon(0 13%,100% 10%,100% 22%,0 25%,0 38%,100% 35%,100% 41%,0 44%);transform:translateX(-1.5%);animation:fragment-a 7s steps(1) infinite}
+    .signal-fragments:after{filter:grayscale(1) sepia(1) saturate(5) hue-rotate(315deg) contrast(1.8);clip-path:polygon(0 53%,100% 50%,100% 57%,0 60%,0 76%,100% 73%,100% 80%,0 83%);transform:translateX(1.2%);animation:fragment-b 5.5s steps(1) infinite}
+    @keyframes fragment-a{0%,88%,91%,100%{transform:translateX(-1.5%)}89%{transform:translate(2%,1px)}90%{transform:translate(-3%,-2px)}}
+    @keyframes fragment-b{0%,72%,75%,100%{transform:translateX(1.2%)}73%{transform:translate(-2%,2px)}74%{transform:translate(3%,-1px)}}
+    .code-overlay{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden;opacity:.58;color:#fff;font:clamp(8px,.85vw,11px)/1.8 'DM Mono',monospace;text-shadow:0 0 8px #f21d26;mix-blend-mode:screen}
+    .code-overlay .code-left{position:absolute;left:4%;top:25%;width:26%;white-space:pre-wrap;opacity:.68}
+    .code-overlay .code-right{position:absolute;right:4%;bottom:23%;width:23%;text-align:right;white-space:pre-wrap;opacity:.62}
+    .code-overlay .code-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-7deg);font:900 clamp(34px,8vw,110px)/.8 'Barlow Condensed',sans-serif;letter-spacing:.08em;color:#ffffff17;-webkit-text-stroke:1px #ffffff42;white-space:nowrap}
+    .code-overlay .redline{color:#ff2633}
+    .hero:before{filter:grayscale(.45) contrast(1.22) brightness(.66);background-position:center 53%}
+    .hero:after{background:linear-gradient(180deg,rgba(0,0,0,.78),rgba(0,0,0,.28) 36%,rgba(0,0,0,.48) 58%,rgba(0,0,0,.94)),linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.08) 72%,rgba(0,0,0,.42))}
+    @media(max-width:650px){.code-overlay .code-left{left:5%;top:30%;width:38%}.code-overlay .code-right{right:5%;bottom:26%;width:34%}.signal-fragments:before,.signal-fragments:after{background-position:56% center}}
+
+    @keyframes slowzoom{to{transform:scale(1.10)}}
+    .scanlines,.noise,.flash{position:absolute;inset:0;pointer-events:none}
+    .scanlines{z-index:4;opacity:.17;background:repeating-linear-gradient(to bottom,transparent 0 3px,#000 4px)}
+    .noise{z-index:4;opacity:.11;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");animation:noise .22s steps(2) infinite}
+    @keyframes noise{0%{transform:translate(0,0)}25%{transform:translate(1%,-1%)}50%{transform:translate(-1%,1%)}75%{transform:translate(1%,1%)}}
+    .flash{z-index:5;background:var(--red);opacity:0;animation:signal 9s infinite}
+    @keyframes signal{0%,91%,93%,100%{opacity:0}92%{opacity:.13}}
+    header,.hero-bottom{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;position:relative;z-index:6}
+    .brand{display:block;width:clamp(112px,13vw,168px);height:auto;transform:rotate(-2deg);filter:drop-shadow(1px 1px 0 #f21d26)}.brand img{display:block;width:100%;height:auto}
+    .micro{font-size:10px;letter-spacing:.13em;line-height:1.7;text-transform:uppercase;color:#ffffffc7}
+    .status{border:1px solid #ffffff90;padding:9px 12px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;background:#0005;backdrop-filter:blur(8px)}
+    .top-right{display:flex;align-items:center;gap:12px}
+    .languages{display:flex;gap:5px}
+    .languages button{font:10px 'DM Mono',monospace;color:#ddd;background:#0008;border:1px solid #ffffff60;padding:8px 9px;letter-spacing:.08em}
+    .languages button[aria-pressed="true"]{color:#fff;background:var(--red);border-color:var(--red)}
+    .status i{display:inline-block;width:6px;height:6px;margin-right:8px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red);animation:pulse 1.5s infinite}
+    @keyframes pulse{50%{opacity:.25;box-shadow:0 0 2px var(--red)}}
+    .main-title{position:absolute;left:clamp(22px,7vw,100px);bottom:clamp(150px,22vh,230px);z-index:6}
+    .eyebrow{color:var(--red);font-size:11px;letter-spacing:.22em;margin-bottom:10px}
+    h1{margin:0;font:900 clamp(140px,29vw,390px)/.82 'Barlow Condensed',sans-serif;letter-spacing:.015em;position:relative;color:#fff;text-shadow:4px 0 #f21d26,-4px 0 #fff;animation:titleflicker 7s infinite}
+    h1:before,h1:after{content:attr(data-text);position:absolute;inset:0;overflow:hidden;pointer-events:none;letter-spacing:.015em}
+    h1:before{color:var(--red);transform:translate(3px,0);clip-path:inset(15% 0 68% 0);animation:glitchA 4s infinite steps(2)}
+    h1:after{color:white;transform:translate(-3px,0);clip-path:inset(62% 0 12% 0);animation:glitchB 3.3s infinite steps(2)}
+    @keyframes glitchA{0%,88%,100%{clip-path:inset(15% 0 68% 0);transform:translate(0)}90%{clip-path:inset(30% 0 45% 0);transform:translate(9px,-2px)}92%{clip-path:inset(70% 0 8% 0);transform:translate(-7px,1px)}}
+    @keyframes glitchB{0%,83%,100%{clip-path:inset(62% 0 12% 0);transform:translate(0)}85%{clip-path:inset(8% 0 78% 0);transform:translate(-8px,2px)}87%{clip-path:inset(45% 0 35% 0);transform:translate(6px,-1px)}}
+    @keyframes titleflicker{0%,96%,98%,100%{opacity:1}97%{opacity:.75}}
+    .red{color:var(--red)}
+    .artist-line{margin-top:23px;font:700 clamp(19px,3vw,32px) 'Barlow Condensed',sans-serif;letter-spacing:.18em}
+    .index{position:absolute;right:clamp(22px,4vw,54px);bottom:clamp(150px,22vh,230px);writing-mode:vertical-rl;color:#ffffffb8;font-size:9px;letter-spacing:.2em;z-index:6}
+    .hero-bottom{align-items:flex-end}
+    .release{display:flex;flex-direction:column;gap:7px}
+    .release strong{font:700 clamp(27px,5vw,48px)/1 'Barlow Condensed',sans-serif;letter-spacing:.04em}
+    .enter{display:inline-flex;align-items:center;gap:22px;color:var(--white);text-decoration:none;border:1px solid #ffffffb3;padding:15px 18px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;transition:.25s;background:#0005;backdrop-filter:blur(7px)}
+    .enter:hover{background:var(--red);border-color:var(--red);transform:translateY(-3px);box-shadow:0 0 30px #f21d2660}
+    .enter b{color:var(--red);font-size:18px}.enter:hover b{color:white}
+    .archive{padding:80px clamp(22px,7vw,100px) 90px;background:#090909;position:relative}
+    .archive:before{content:"";position:absolute;left:0;top:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--red),transparent)}
+    .section-top{display:flex;justify-content:space-between;gap:20px;align-items:end;border-bottom:1px solid #393939;padding-bottom:18px;margin-bottom:28px}
+    h2{font:900 clamp(42px,8vw,88px)/.9 'Barlow Condensed',sans-serif;margin:0;letter-spacing:-.02em}
+    .tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 42px}
+    .track{display:flex;align-items:center;gap:16px;padding:20px 0;border-bottom:1px solid #292929;min-width:0;transition:padding .2s,color .2s}
+    .track:hover{padding-left:9px;color:white}
+    .num{color:var(--red);font-size:11px;width:22px;flex:none}
+    .track-name{font:700 clamp(21px,3vw,31px) 'Barlow Condensed',sans-serif;flex:1}
+    .track-state{color:#858585;font-size:9px;letter-spacing:.1em;white-space:nowrap}
+    .track a{color:var(--white);text-decoration:none;border-bottom:1px solid var(--red);padding-bottom:3px}
+    .track a:hover{color:var(--red)}
+    .note{margin-top:34px;max-width:650px;color:#aaa;font-size:12px;line-height:1.9}
+    footer{padding:22px clamp(22px,7vw,100px);border-top:1px solid #292929;display:flex;justify-content:space-between;gap:15px;color:#777;font-size:9px;letter-spacing:.12em}
+
+    .about{padding:78px clamp(22px,7vw,100px) 96px;background:#0d0d0d;position:relative}
+    .about:before{content:"";position:absolute;left:0;top:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,#393939,transparent)}
+    .bio-copy{max-width:760px;margin:34px 0 0 auto;color:#b8b8b8;font-size:clamp(14px,1.25vw,16px);line-height:1.9}
+    .bio-copy p{margin:0 0 18px}
+    .bio-copy p:first-child{color:#fff;font-size:clamp(18px,2vw,23px);line-height:1.5}
+
+    @media(max-width:650px){.top-right{gap:6px;flex-direction:column;align-items:flex-end}.languages button{padding:6px 7px}.status{padding:7px 8px}html,body{cursor:auto}.cursor{display:none}a,button{cursor:pointer}.hero{min-height:92svh}.hero:before{background-position:56% center}.main-title{bottom:190px}.index{bottom:190px}.hero-bottom{align-items:flex-end}.status{font-size:8px}.tracks{grid-template-columns:1fr}.section-top{align-items:flex-start;flex-direction:column}footer{flex-direction:column}.about .section-top{align-items:flex-start;flex-direction:column}.bio-copy{margin-top:26px}.track{gap:10px}.track-state{font-size:8px}}
+    .credits{margin-top:16px;border-top:1px solid #333;border-bottom:1px solid #333;background:#0a0a0a}
+    .credits summary{cursor:pointer;list-style:none;padding:13px 10px;color:#ddd;font-size:9px;letter-spacing:.18em;text-transform:uppercase;display:flex;justify-content:space-between}
+    .credits summary::-webkit-details-marker{display:none}.credits summary:after{content:"+";color:var(--red);font-size:16px}
+    .credits[open] summary:after{content:"−"}.credits-content{padding:4px 12px 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .credit-group h4{margin:8px 0;color:var(--red);font:700 12px 'Barlow Condensed',sans-serif;letter-spacing:.16em}
+    .credit-group p{margin:5px 0;color:#aaa;font-size:11px;line-height:1.6}.credit-group b{color:#eee;font-weight:500}
+    .social-links{display:flex;gap:14px;flex-wrap:wrap}.social-links a{color:#ddd;text-decoration:none;border-bottom:1px solid #5b2525;padding-bottom:3px}.social-links a:hover{color:var(--red)}
+    @media(max-width:650px){.credits-content{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){.signal-fragments:before,.signal-fragments:after{animation:none!important}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+
+    /* DIGITAL ARCHIVE // visual system refresh */
+    .hero{border:1px solid #252525;background:#080808}
+    .hero:before{filter:grayscale(.72) contrast(1.38) brightness(.48) sepia(.12);background-position:center 53%}
+    .hero:after{background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.12) 58%,rgba(0,0,0,.62)),linear-gradient(180deg,rgba(0,0,0,.74),transparent 30%,rgba(0,0,0,.12) 56%,rgba(0,0,0,.94))}
+    .signal-fragments:before,.signal-fragments:after{opacity:.22}
+    .code-overlay{opacity:.8;text-shadow:0 0 7px #f21d2670}
+    .code-overlay .code-center{font:700 clamp(54px,12vw,180px)/.95 'UnifrakturCook',serif;color:#ffffff09;-webkit-text-stroke:1px #ffffff28;letter-spacing:.02em}
+    .system-bar{position:absolute;z-index:7;left:clamp(22px,4vw,54px);right:clamp(22px,4vw,54px);top:100px;display:flex;justify-content:space-between;gap:14px;padding:9px 12px;border-top:1px solid #ffffff45;border-bottom:1px solid #ffffff45;background:#05050570;color:#ffffffa8;font-size:8px;letter-spacing:.13em}
+    .system-bar i,.archive-toolbar i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#a6ff9a;box-shadow:0 0 8px #a6ff9a;margin-left:4px}.system-bar b,.archive-toolbar b{color:var(--red);font-weight:500}
+    .main-title{left:clamp(30px,9vw,130px);bottom:clamp(145px,20vh,220px)}
+    h1.id-mark{margin:0;width:clamp(170px,29vw,390px);line-height:0;text-shadow:none;animation:none}
+    .id-logo{display:block;width:100%;height:auto;filter:drop-shadow(3px 0 var(--red)) drop-shadow(-2px 0 #fff)}
+    h1.id-mark:before,h1.id-mark:after{content:none}
+    .artist-line{display:block;width:clamp(210px,25vw,330px);height:auto;margin-top:8px;transform:rotate(-1.5deg);filter:drop-shadow(1px 1px 0 #f21d26)}.artist-line img{display:block;width:100%;height:auto}
+    .index{right:clamp(28px,6vw,80px);bottom:clamp(150px,21vh,225px);padding:10px;border-right:2px solid var(--red);background:#0505058a}
+    .archive{background-color:#0b0b0b;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:44px 44px;padding-top:38px}
+    .archive-toolbar{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;margin-bottom:62px;background:#111;border:1px solid #303030;color:#999;font-size:8px;letter-spacing:.14em}
+    .archive-toolbar span:first-child{color:#ddd}.archive-toolbar b{color:var(--red)}
+    .section-top{border-bottom:1px solid #555;position:relative}
+    .section-top:after{content:"";position:absolute;bottom:-2px;left:0;width:90px;height:3px;background:var(--red)}
+    .eyebrow{font-size:10px;letter-spacing:.25em}
+    .file-index{display:flex;justify-content:space-between;padding:0 14px 10px 44px;color:#686868;font-size:8px;letter-spacing:.16em;border-bottom:1px solid #333}
+    .tracks{gap:0 24px;border-left:1px solid #333;border-right:1px solid #333;padding:0 14px;background:#080808b8}
+    .track{position:relative;padding:17px 10px;border-bottom:1px solid #282828;gap:13px}
+    .track:before{content:"▣";font-size:12px;color:#666;order:0}
+    .track:hover{padding-left:17px;background:#171010;color:white}
+    .track:hover:before{color:var(--red)}
+    .num{width:24px;color:#777}.track-name{letter-spacing:.035em}
+    .track-state{padding:5px 7px;border:1px solid #333;background:#101010;font-size:8px}
+    .track-state[data-i18n="locked"]{color:#777;border-style:dashed}
+    .track a{color:#eee;border-bottom:0}.track a:hover{color:var(--red)}
+    .note{max-width:760px;margin:34px 0 0 auto;padding:18px 22px;border-left:2px solid var(--red);background:#111;color:#aaa}
+    .about{background:#090909;background-image:linear-gradient(90deg,#ffffff07 1px,transparent 1px);background-size:44px 44px}
+    .artist-dossier{display:grid;grid-template-columns:minmax(220px,32%) minmax(0,760px);gap:clamp(24px,5vw,64px);align-items:start;margin-top:42px;padding:24px;border:1px solid #383838;background:#0d0d0d;position:relative}
+    .portrait-wrap{position:relative;border:1px solid #4a2525;padding:7px;background:#090909}
+    .portrait-wrap:after{content:'ARTIST / PORTRAIT';position:absolute;left:12px;bottom:12px;padding:6px 8px;background:#080808d9;color:#fff;font-size:8px;letter-spacing:.14em;border-left:2px solid var(--red)}
+    .artist-portrait{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;filter:contrast(1.05) saturate(.9)}
+    .artist-dossier:before{content:none}
+    .dossier-side{display:none}
+    
+    
+    .bio-copy{margin:0;max-width:none}.bio-copy p:first-child{font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.02em}
+    footer{background:#050505;border-top:1px solid #4a1719}
+    @media(max-width:650px){.system-bar{top:105px;display:grid;grid-template-columns:1fr 1fr;font-size:7px}.main-title{left:8%;bottom:190px}.artist-dossier{grid-template-columns:1fr;padding:16px}.portrait-wrap{max-width:340px;margin:0 auto;width:100%}.archive-toolbar{margin-bottom:42px;font-size:7px}.file-index{padding-left:36px}.track-state{font-size:7px}.track{gap:8px}.track-name{font-size:22px}}
+
+
+    .transmissions{position:relative;padding:clamp(58px,8vw,112px) clamp(22px,7vw,100px);background:#080808;border-top:1px solid #4a1719;overflow:hidden}
+    .transmissions:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(to bottom,black,transparent 85%);pointer-events:none}
+    .transmissions-inner{position:relative;z-index:1;max-width:1280px;margin:0 auto}
+    .transmissions-head{display:flex;justify-content:space-between;align-items:center;gap:24px;margin:22px 0 34px}
+    .transmissions-head h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(44px,8vw,100px);line-height:.9;letter-spacing:-.035em;margin:0;color:#f4f4f4;text-transform:uppercase}
+    .transmissions-head p{max-width:310px;color:#a6a6a6;font-size:13px;line-height:1.6;margin:0}
+    .transmission-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+    .transmission-card{border:1px solid #3c2525;background:#0d0d0d;padding:9px;min-width:0;transition:border-color .25s,transform .25s}
+    .transmission-card:hover{border-color:var(--red);transform:translateY(-3px)}
+    .transmission-video{position:relative;aspect-ratio:16/9;background:#171717;overflow:hidden}
+    .transmission-video iframe{display:block;width:100%;height:100%;border:0}
+    .transmission-meta{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:15px 7px 8px}
+    .transmission-name{font-family:'Barlow Condensed',sans-serif;font-size:clamp(22px,3vw,34px);font-weight:700;color:#fff;letter-spacing:.02em}
+    .transmission-index,.transmission-state{font-size:9px;letter-spacing:.14em;color:#a4a4a4}
+    .transmission-state{color:#e35b55;text-align:right}
+    @media(max-width:650px){.transmissions-head{display:block}.transmissions-head p{margin-top:18px}.transmission-grid{grid-template-columns:1fr}.transmission-meta{align-items:flex-start}}
+
+
+    /* V21: brighter archive palette, stronger platform links and balanced album concept */
+    :root{--white:#f7f5f2;--black:#f4f1ed}
+    body{background:#f4f1ed;color:#171717}
+    .archive{background:#f4f1ed;color:#171717}
+    .archive-toolbar,.file-index{color:#777;border-color:#d5d0ca}
+    .archive-toolbar{border-color:#d5d0ca}
+    .section-top h2,.track-name{color:#171717}
+    .track{border-color:#d8d2cc}
+    .track:hover{color:var(--red)}
+    .track-state{white-space:normal;display:flex;gap:7px;align-items:center}
+    .track-state a{display:inline-flex;align-items:center;justify-content:center;padding:9px 12px;border:1px solid var(--red);background:var(--red);color:#fff;border-radius:2px;font-weight:700;letter-spacing:.12em;transition:.2s}
+    .track-state a:hover{background:#171717;border-color:#171717;color:#fff}
+    .track-state[data-i18n="locked"]{color:#8a8179}
+    .note{max-width:none;margin:42px 0 0;padding:28px 30px;background:#fff;color:#39332f;border:1px solid #e1d9d2;border-left:5px solid var(--red);display:grid;grid-template-columns:minmax(150px,.7fr) minmax(0,1.3fr);gap:30px;align-items:start;font-size:14px;line-height:1.9}
+    .note:before{content:"ID FILE";font:700 clamp(22px,3vw,38px)/.95 'Barlow Condensed',sans-serif;letter-spacing:.02em;color:var(--red);max-width:180px}
+    .transmissions{background:#eee9e3;color:#171717}
+    .transmissions-head h2{color:#171717}
+    .transmissions-head p,.transmission-index{color:#706761}
+    .transmission-card{background:#fff;border-color:#d8cec6}
+    .transmission-name{color:#171717}
+    .transmission-state{color:var(--red)}
+    .credits{background:#faf8f5;border-color:#d8cec6}
+    .credits summary{color:#292321}
+    .credit-group p{color:#625a55}.credit-group b{color:#211d1a}
+    .about{background:#f8f6f2;color:#171717}
+    .about:before{background:linear-gradient(90deg,transparent,#d8d0c8,transparent)}
+    .bio-copy{color:#514943}.bio-copy p:first-child{color:#171717}
+    footer{background:#171414;color:#e9e3dd;border-color:#3a302d}
+    .social-links a{display:inline-flex;padding:9px 12px;border:1px solid #e34a4e;color:#fff;background:#a9141c;text-decoration:none;border-radius:2px;font-weight:700;letter-spacing:.1em}
+    .social-links a:hover{background:#fff;color:#a9141c}
+    @media(max-width:650px){.note{grid-template-columns:1fr;gap:12px;padding:22px}.note:before{max-width:none}.track-state a{padding:7px 8px;font-size:7px}}
+
+
+    /* V22: black archive with white highlights */
+    :root{--white:#ffffff;--black:#050505}
+    body{background:#050505;color:#fff}
+    .archive,.transmissions,.about{background:#050505!important;color:#fff}
+    .archive{background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px)!important;background-size:44px 44px}
+    .transmissions{background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px)!important;background-size:38px 38px}
+    .about{background-image:linear-gradient(90deg,#ffffff08 1px,transparent 1px)!important;background-size:44px 44px}
+    .archive-toolbar,.tracks,.artist-dossier,.transmission-card,.credits,.note{background:#0b0b0b!important;color:#fff;border-color:#444}
+    .archive-toolbar,.file-index{color:#aaa;border-color:#444}
+    .archive-toolbar span:first-child,.section-top h2,.track-name,.transmissions-head h2,.transmission-name,.bio-copy p:first-child{color:#fff}
+    .track{border-color:#303030;color:#fff}
+    .track:hover{background:#171717;color:#fff}
+    .track-state{background:#111;border-color:#555;color:#ddd}
+    .track-state[data-i18n="locked"]{color:#aaa}
+    .track-state a{background:#fff;border:1px solid #fff;color:#050505;border-radius:2px}
+    .track-state a:hover{background:#050505;border-color:#fff;color:#fff}
+    .note{background:#0b0b0b!important;color:#ddd;border:1px solid #555;border-left:5px solid #fff;}
+    .note:before{color:#fff}
+    .transmissions-head p,.transmission-index,.transmission-state{color:#bbb}
+    .transmission-card{background:#0b0b0b;border-color:#444}
+    .transmission-card:hover{border-color:#fff}
+    .transmission-state{color:#fff}
+    .about:before{background:linear-gradient(90deg,transparent,#555,transparent)}
+    .artist-dossier{background:#0b0b0b!important;border-color:#444}
+    .portrait-wrap{background:#050505;border-color:#555}
+    .credits{background:#080808!important;border-color:#444}
+    .credits summary{color:#fff}
+    .credit-group p{color:#bbb}.credit-group b{color:#fff}
+    footer{background:#050505;color:#bbb;border-color:#444}
+    .social-links a{background:#fff;border:1px solid #fff;color:#050505;border-radius:2px}
+    .social-links a:hover{background:#050505;color:#fff;border-color:#fff}
+    .section-top{border-color:#555}.section-top:after{background:#fff}
+    .num,.track:before{color:#fff}
+    @media(max-width:650px){.note{grid-template-columns:1fr}}
+
+    /* V23: make the artist biography a clear, high-contrast feature */
+    .artist-dossier{grid-template-columns:minmax(220px,32%) minmax(0,1fr);gap:clamp(22px,4vw,48px);align-items:stretch;padding:clamp(14px,2.2vw,26px);background:#080808!important;border-color:#fff}
+    .bio-copy{background:#fff!important;color:#171717!important;padding:clamp(22px,3.2vw,42px);border-left:5px solid #fff;box-shadow:0 0 0 1px #ffffff20;line-height:1.85}
+    .bio-copy p{color:#393939!important;margin-bottom:20px}
+    .bio-copy p:first-child{color:#050505!important;font-size:clamp(22px,2.5vw,32px);line-height:1.18;margin-bottom:24px}
+    .bio-copy p:last-child{margin-bottom:0}
+    .note:before{content:"ID FILE"}
+    @media(max-width:650px){.artist-dossier{grid-template-columns:1fr}.bio-copy{padding:22px}}
+  </style>
+</head>
+<body>
+  <div class="boot" id="boot" aria-label="A carregar arquivo"><div class="boot-inner"><div class="boot-title"><img src="assets/id-logo.png" alt="ID"></div><div>C0D1G0 DDECIFRADO</div><div class="boot-line"><i></i></div></div></div>
+  <div class="cursor" aria-hidden="true"></div>
+  <main>
+    <section class="hero" aria-label="Filipe Fuso — ID">
+      <div class="scanlines"></div><div class="noise"></div><div class="flash"></div>
+      <div class="signal-fragments" aria-hidden="true"></div>
+      <div class="code-overlay" aria-hidden="true">
+      </div>
+      <header><div class="top-right"><div class="languages" aria-label="Choose language"><button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div><div class="status"><i></i><span data-i18n="online">ARQUIVO // ONLINE</span></div></div></header>
+      <div class="system-bar" aria-hidden="true"><span>SYS.ID</span><span>MEMORY CORE <i></i> ACTIVE</span><span>RECOVERY MODE: <b>PARTIAL</b></span><span>09 OBJECTS FOUND</span></div>
+      <div class="main-title"><h1 class="id-mark" aria-label="ID"><img class="id-logo" src="assets/id-logo.png" alt="ID"></h1><div class="artist-line"><img src="assets/filipe-fuso-tag.png" alt="Filipe Fuso"></div></div>
+      <div class="index" data-i18n="index">AN IDENTITY IN NINE CHAPTERS.</div>
+      <div class="hero-bottom"><div class="release"><span class="micro" data-i18n="release">ID</span><strong>07.12.2026</strong><span class="micro" data-i18n="tracks">9 FAIXAS</span></div></div>
+    </section>
+    <section class="archive" id="archive">
+      <div class="archive-toolbar"><span><i></i> ROOT / ID / CHAPTERS</span><span>VIEW: INDEX</span><span>ENCRYPTION: <b>ON</b></span></div>
+      <div class="section-top"><div><div class="eyebrow" data-i18n="database">BASE DE DADOS // ID-09</div><h2><span class="red">TRACKS</span></h2></div><div class="micro"><span data-i18n="files">9 FICHEIROS</span><br><span data-i18n="available">2 DISPONÍVEIS</span></div></div>
+      <div class="file-index"><span>FILE NAME</span><span>ACCESS / STATUS</span></div>
+      <div class="tracks">
+        <div class="track"><span class="num">01</span><span class="track-name">C0D1G0</span><span class="track-state"><a href="https://www.youtube.com/watch?v=ch3aD5i3sdI" target="_blank" rel="noopener">YOUTUBE ↗</a> &nbsp; <a href="https://open.spotify.com/album/1Fl1pinxe7f1kBevCx5p1L" target="_blank" rel="noopener">SPOTIFY ↗</a> &nbsp; <a href="https://music.apple.com/pt/album/c0d1g0-single/6773614326" target="_blank" rel="noopener">APPLE MUSIC ↗</a></span></div>
+        <div class="track"><span class="num">02</span><span class="track-name">T1KT0K</span><span class="track-state" data-i18n="locked">BLOQUEADO</span></div>
+        <div class="track"><span class="num">03</span><span class="track-name">$u$Hi</span><span class="track-state"><a href="https://www.youtube.com/watch?v=8wOF1i61SAs" target="_blank" rel="noopener">YOUTUBE ↗</a> &nbsp; <a href="https://open.spotify.com/track/44X7BrdKs1GGNqvs1qeGg5" target="_blank" rel="noopener">SPOTIFY ↗</a> &nbsp; <a href="https://music.apple.com/pt/album/%24u%24hi-single/6802139273" target="_blank" rel="noopener">APPLE MUSIC ↗</a></span></div>
+        <div class="track"><span class="num">04</span><span class="track-name">MEIASPALAVRAS</span><span class="track-state" data-i18n="locked">BLOQUEADO</span></div>
+        <div class="track"><span class="num">05</span><span class="track-name">ERRORAPIDO</span><span class="track-state" data-i18n="locked">BLOQUEADO</span></div>
+        <div class="track"><span class="num">06</span><span class="track-name">+</span><span class="track-state" data-i18n="locked">BLOQUEADO</span></div>
+        <div class="track"><span class="num">07</span><span class="track-name">DÉJÀVU</span><span class="track-state" data-i18n="locked">BLOQUEADO</span></div>
+        <div class="track"><span class="num">08</span><span class="track-name">TEXTRAÑO</span><span class="track-state" data-i18n="locked">BLOQUEADO</span></div>
+        <div class="track"><span class="num">09</span><span class="track-name">EXPRES$ÕES</span><span class="track-state" data-i18n="locked">BLOQUEADO</span></div>
+      </div>
+      <p class="note" data-i18n="note">ID é um retrato de transformação. Uma viagem por momentos, pessoas, sentimentos e experiências que deixam marcas e nos ajudam a descobrir quem somos. Entre memórias, perdas, sonhos e novas escolhas, cada capítulo revela uma parte do protagonista. Porque, no meio de tudo aquilo que vivemos, estamos sempre a construir a nossa própria identidade.</p>
+    </section>
+
+
+    <section class="transmissions" id="visual-transmissions">
+      <div class="transmissions-inner">
+        <div class="eyebrow">VISUAL TRANSMISSIONS</div>
+        <div class="transmissions-head">
+          <h2>CODE<br><span class="red">UNLOCKED.</span></h2>
+          <p>Two chapters decoded. Seven files remain encrypted.</p>
+        </div>
+        <div class="transmission-grid">
+          <article class="transmission-card">
+            <div class="transmission-video"><iframe src="https://www.youtube-nocookie.com/embed/ch3aD5i3sdI" title="Filipe Fuso — C0D1G0" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+            <div class="transmission-meta"><div><div class="transmission-index">TRANSMISSION // 01</div><div class="transmission-name">C0D1G0</div></div><div class="transmission-state">CODE DECRYPTED</div></div>
+            <details class="credits"><summary>VIEW CREDITS // 01</summary><div class="credits-content"><div class="credit-group"><h4>MUSIC</h4><p><b>Lyrics &amp; Music:</b> Filipe Fuso, B E L Z A E L</p><p><b>Production, Mix &amp; Master:</b> Lopezzi</p><p><b>Recording:</b> NewWaveProd</p></div><div class="credit-group"><h4>VIDEO</h4><p><b>Production:</b> @visuals_by_pegasus</p><p><b>Direction:</b> Miguel ZEGO Cebola, Filipe Fuso</p><p><b>Realization, DP, Camera, Post-production &amp; Color Grading:</b> Miguel ZEGO Cebola</p><p><b>Actress:</b> Júlia Almeida</p></div></div></details>
+          </article>
+          <article class="transmission-card">
+            <div class="transmission-video"><iframe src="https://www.youtube-nocookie.com/embed/8wOF1i61SAs" title="Filipe Fuso — $u$Hi" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+            <div class="transmission-meta"><div><div class="transmission-index">TRANSMISSION // 03</div><div class="transmission-name">$u$Hi</div></div><div class="transmission-state">CODE DECRYPTED</div></div>
+            <details class="credits"><summary>VIEW CREDITS // 03</summary><div class="credits-content"><div class="credit-group"><h4>MUSIC</h4><p><b>Lyrics &amp; Music:</b> Filipe Fuso</p><p><b>Production:</b> Lopezzi, Filipe Fuso</p><p><b>Mix &amp; Master:</b> Lopezzi</p><p><b>Recording:</b> NewWaveProd</p></div><div class="credit-group"><h4>VIDEO</h4><p><b>Production:</b> @visuals_by_pegasus</p><p><b>Direction:</b> Miguel ZEGO Cebola, Filipe Fuso</p><p><b>Realization, DP, Camera, Post-production &amp; Color Grading:</b> Miguel ZEGO Cebola</p><p><b>Actress:</b> Sara</p></div></div></details>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="about" id="about">
+      <div class="section-top">
+        <div><div class="eyebrow" data-i18n="aboutLabel">ARTIST FILE</div><h2><span data-i18n="aboutFirst">ABOUT THE</span> <span class="red" data-i18n="aboutLast">ARTIST</span></h2></div>
+        
+      </div>
+      <div class="artist-dossier"><div class="portrait-wrap"><img class="artist-portrait" src="assets/filipe-fuso-portrait.jpg" alt="Filipe Fuso"></div><div class="bio-copy">
+        <p data-i18n="bio1">Filipe Fuso é um cantor, compositor, produtor e intérprete português.</p>
+        <p data-i18n="bio2">Conhecido por combinar letras emotivas com uma produção contemporânea, a sua música cruza vulnerabilidade e ambição, criando canções que procuram estabelecer uma ligação genuína com quem as ouve.</p>
+        <p data-i18n="bio3">Iniciou o seu percurso musical em 2011 e, após experiências em banda e formação em Produção Musical, começou a desenvolver o seu trabalho a solo, lançando os primeiros singles em 2020. Ao longo do percurso, passou por palcos como o Casino Estoril e chegou a novos públicos através das plataformas digitais e de projetos televisivos.</p>
+        <p data-i18n="bio4">Em 2024, lançou a sua primeira EP, EXPRESSÕES, marcando uma nova etapa na sua evolução artística. Em 2026, apresenta ID, o seu primeiro álbum de estúdio, um projeto conceptual que reúne nove capítulos numa narrativa sobre identidade, relações, memórias e transformação.</p>
+      </div></div>
+    </section>
+  </main>
+  <footer><span>FILIPE FUSO © 2026</span><span data-i18n="footerline">FILIPE FUSO // ID</span><span class="social-links"><a href="https://spotify.link/3RTXfEzCiKb" target="_blank" rel="noopener">SPOTIFY ↗</a><a href="https://music.apple.com/pt/artist/filipe-fuso/1574240984" target="_blank" rel="noopener">APPLE MUSIC ↗</a><a href="https://www.instagram.com/filipefuso/" target="_blank" rel="noopener">INSTAGRAM ↗</a><a href="https://www.facebook.com/filipe.fuso" target="_blank" rel="noopener">FACEBOOK ↗</a><a href="https://www.tiktok.com/@filipefuso" target="_blank" rel="noopener">TIKTOK ↗</a><a href="https://www.youtube.com/@filipefuso" target="_blank" rel="noopener">YOUTUBE ↗</a></span></footer>
+  
+  <script>
+    const translations = {
+      pt: {
+        online:"ARQUIVO // ONLINE", project:"UM PROJETO MUSICAL // 2026",
+        index:"AN IDENTITY IN NINE CHAPTERS.", release:"ID",
+        tracks:"9 FAIXAS",
+        database:"BASE DE DADOS // ID-09", the:"AS", tracklist:"FAIXAS",
+        files:"9 FICHEIROS", available:"2 DISPONÍVEIS", locked:"BLOQUEADO",
+        note:"ID é um retrato de transformação. Uma viagem por momentos, pessoas, sentimentos e experiências que deixam marcas e nos ajudam a descobrir quem somos. Entre memórias, perdas, sonhos e novas escolhas, cada capítulo revela uma parte do protagonista. Porque, no meio de tudo aquilo que vivemos, estamos sempre a construir a nossa própria identidade.",
+        aboutLabel:"ARTIST FILE", aboutFirst:"ABOUT THE", aboutLast:"ARTIST",
+        bio1:"Filipe Fuso é um cantor, compositor, produtor e intérprete português.",
+        bio2:"Conhecido por combinar letras emotivas com uma produção contemporânea, a sua música cruza vulnerabilidade e ambição, criando canções que procuram estabelecer uma ligação genuína com quem as ouve.",
+        bio3:"Iniciou o seu percurso musical em 2011 e, após experiências em banda e formação em Produção Musical, começou a desenvolver o seu trabalho a solo, lançando os primeiros singles em 2020. Ao longo do percurso, passou por palcos como o Casino Estoril e chegou a novos públicos através das plataformas digitais e de projetos televisivos.",
+        bio4:"Em 2024, lançou a sua primeira EP, EXPRESSÕES, marcando uma nova etapa na sua evolução artística. Em 2026, apresenta ID, o seu primeiro álbum de estúdio, um projeto conceptual que reúne nove capítulos numa narrativa sobre identidade, relações, memórias e transformação.",
+        footerline:"FILIPE FUSO // ID"
+      },
+      en: {
+        online:"ARCHIVE // ONLINE", project:"A MUSICAL PROJECT // 2026",
+        index:"AN IDENTITY IN NINE CHAPTERS.", release:"ID",
+        tracks:"9 TRACKS",
+        database:"DATABASE // ID-09", the:"THE", tracklist:"TRACKLIST",
+        files:"9 FILES", available:"2 AVAILABLE", locked:"LOCKED",
+        note:"ID is a portrait of transformation. A journey through moments, people, feelings and experiences that leave their mark and help us discover who we are. Between memories, loss, dreams and new choices, each chapter reveals a part of the protagonist. Because, through everything we live, we are always building our own identity.",
+        aboutLabel:"ARTIST FILE", aboutFirst:"ABOUT THE", aboutLast:"ARTIST",
+        bio1:"Filipe Fuso is a Portuguese singer-songwriter, producer and performer.",
+        bio2:"Known for blending heartfelt lyrics with contemporary production, his music moves between vulnerability and ambition, creating songs that seek a genuine connection with listeners.",
+        bio3:"He began his musical journey in 2011 and, after exploring band projects and studying music production, started developing his solo work, releasing his first singles in 2020. Along the way, he has performed on stages such as Casino Estoril and reached new audiences through digital platforms and television placements.",
+        bio4:"In 2024, he released his debut EP, EXPRESSÕES, marking a new chapter in his artistic evolution. In 2026, he presents ID, his debut studio album: a conceptual project told across nine chapters, exploring identity, relationships, memories and transformation.",
+        footerline:"FILIPE FUSO // ID"
+      },
+      es: {
+        online:"ARCHIVO // EN LÍNEA", project:"UN PROYECTO MUSICAL // 2026",
+        index:"UNA IDENTIDAD EN NUEVE CAPÍTULOS.", release:"ID",
+        tracks:"9 CANCIONES",
+        database:"BASE DE DATOS // ID-09", the:"LAS", tracklist:"CANCIONES",
+        files:"9 ARCHIVOS", available:"2 DISPONIBLES", locked:"BLOQUEADO",
+        note:"ID es un retrato de transformación. Un viaje por momentos, personas, sentimientos y experiencias que dejan huella y nos ayudan a descubrir quiénes somos. Entre recuerdos, pérdidas, sueños y nuevas decisiones, cada capítulo revela una parte del protagonista. Porque, en medio de todo lo que vivimos, siempre estamos construyendo nuestra propia identidad.",
+        aboutLabel:"ARTIST FILE", aboutFirst:"SOBRE EL", aboutLast:"ARTISTA",
+        bio1:"Filipe Fuso es un cantante, compositor, productor e intérprete portugués.",
+        bio2:"Conocido por combinar letras emotivas con una producción contemporánea, su música se mueve entre la vulnerabilidad y la ambición, creando canciones que buscan conectar genuinamente con quienes las escuchan.",
+        bio3:"Comenzó su trayectoria musical en 2011 y, tras explorar proyectos en banda y formarse en producción musical, empezó a desarrollar su carrera en solitario, lanzando sus primeros sencillos en 2020. A lo largo de su recorrido, ha actuado en escenarios como el Casino Estoril y ha llegado a nuevos públicos a través de plataformas digitales y proyectos televisivos.",
+        bio4:"En 2024 lanzó su primer EP, EXPRESSÕES, marcando una nueva etapa en su evolución artística. En 2026 presenta ID, su primer álbum de estudio: un proyecto conceptual narrado en nueve capítulos que explora la identidad, las relaciones, los recuerdos y la transformación.",
+        footerline:"FILIPE FUSO // ID"
+      }
+    };
+    function setLanguage(lang){
+      const dict=translations[lang]||translations.pt;
+      document.documentElement.lang=lang==="pt"?"pt-PT":lang;
+      document.querySelectorAll("[data-i18n]").forEach(el=>{
+        const key=el.dataset.i18n;
+        if(dict[key]) el.textContent=dict[key];
+      });
+      document.querySelectorAll("[data-lang]").forEach(btn=>{
+        btn.setAttribute("aria-pressed",String(btn.dataset.lang===lang));
+      });
+      try{localStorage.setItem("fuso-language",lang)}catch(e){}
+    }
+    document.querySelectorAll("[data-lang]").forEach(btn=>btn.addEventListener("click",()=>setLanguage(btn.dataset.lang)));
+    let saved="pt";try{saved=localStorage.getItem("fuso-language")||"pt"}catch(e){}
+    setLanguage(saved);
+    window.addEventListener('load',()=>setTimeout(()=>document.getElementById('boot').classList.add('done'),1500));
+    const root=document.documentElement;
+    window.addEventListener('pointermove',e=>{root.style.setProperty('--mx',e.clientX+'px');root.style.setProperty('--my',e.clientY+'px')},{passive:true});
+  </script>
+
+</body>
+</html>
